@@ -39,6 +39,11 @@ for field in (
 ):
     HOCR_OPTIONS[f"--doc-{field}"] = field.replace("-", "_")
 
+HOCR_OPTIONS_DEFAULT_VALUES = {
+    "epub_image_format": "avif",
+    "epub_text_format": "html",
+}
+
 
 def read_hocr_options(path, config):
     tree = ast.parse(path.read_bytes(), filename=str(path))
@@ -74,10 +79,13 @@ def read_hocr_options(path, config):
             try:
                 entry = ast.literal_eval(value)
             except ValueError as exc:
-                raise ValueError(
-                    f"{path}:{value.lineno}: set {field} in the Python config "
-                    f"to import the computed value for {flag.value}"
-                ) from exc
+                if field in HOCR_OPTIONS_DEFAULT_VALUES:
+                    entry = HOCR_OPTIONS_DEFAULT_VALUES[field]
+                else:
+                    raise ValueError(
+                        f"{path}:{value.lineno}: set {field} in the Python config "
+                        f"to import the computed value for {flag.value}"
+                    ) from exc
             options.setdefault(field, []).append(entry)
 
     return {
