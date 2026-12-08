@@ -338,7 +338,7 @@ def write_outputs(selected, config, dst, merge_dst, page_names):
 
         for temp, output in outputs:
             temp.replace(output)
-            print(f"Wrote {workdir_path(output)}")
+            print(f"done {workdir_path(output)}")
 
 
 def main():
