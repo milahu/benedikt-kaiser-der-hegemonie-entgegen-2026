@@ -1,6 +1,6 @@
 <!-- <h1-author-title-year> -->
 
-# TODO_BOOK_AUTHOR_NAME_YEAR
+# Benedikt Kaiser - Der Hegemonie entgegen: Gramsci, Metapolitik und Neue Rechte (2026)
 
 <!-- </h1-author-title-year> -->
 
@@ -8,7 +8,7 @@
 
 <!-- <cover-image> -->
 
-![TODO_BOOK_AUTHOR_NAME_YEAR](TODO_BOOK_COVER_IMAGE_PATH)
+![Benedikt Kaiser - Der Hegemonie entgegen: Gramsci, Metapolitik und Neue Rechte (2026)](OEBPS/images/277.avif)
 
 <!-- </cover-image> -->
 
@@ -16,7 +16,7 @@
 
 <!-- <store-url> -->
 
-TODO_BOOK_STORE_URL
+https://www.amazon.de/dp/3948145407
 
 <!-- </store-url> -->
 
@@ -26,7 +26,38 @@ TODO_BOOK_STORE_URL
 
 <!-- <description> -->
 
-TODO_BOOK_STORE_DESCRIPTION
+Der Hegemonie entgegen: Gramsci, Metapolitik und Neue Rechte
+
+»Die Neue Rechte hat Antonio Gramsci in den letzten Jahren besser verstanden als wir.«
+So brachte Ines Schwerdtner, Bundesvorsitzende der Linkspartei,
+einen Selbstanspruch jenes jungeuropäischen Aufbruches auf den Punkt,
+der über Affektpolitik, Populismus und bürgerliche Illusionen hinausweist.
+
+Für diesen Aufbruch steht auch Benedikt Kaiser.
+
+Kaiser erläutert die wichtigsten gramscianischen Begriffe –
+darunter »Hegemonie«, »Alltagsverstand«,
+»organischer Intellektueller« und »historischer Block« –
+anhand zeitgenössischer Beispiele,
+räumt mit verbreiteten Missverständnissen auf,
+und weist der Metapolitik ihren Platz vor und neben der Parteipolitik zu.
+
+Fast beiläufig werden im Verlauf der Analyse politische Dauerbrenner,
+wie die Fragen nach dem wahren Charakter der »Neuen Rechten«,
+dem Wert von Populismus gegenüber Elitentheorien,
+und dem Verhältnis zwischen Krise, Revolution und Evolution klargestellt.
+
+»Der Hegemonie entgegen« ist das Handbuch für alle Akteure in Real- und Metapolitik,
+die den nächsten Schritt gehen wollen, nein: müssen.
+
+- Autor: Benedikt Kaiser
+- Verlag: Jungeuropa Verlag
+- Veröffentlicht: 2026
+- Auflage: 2
+- Sprache: Deutsch
+- Seiten: 276
+- ISBN-10: 3948145407
+- ISBN-13: 9783948145408
 
 <!-- </description> -->
 
@@ -52,11 +83,13 @@ TODO_BOOK_TORRENT_MAGNET_LINK
 
 <!-- <mirrors-list> -->
 
-- https://github.com/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://gg6zxtreajiijztyy5g6bt5o6l3qu32nrg7eulyemlhxwwl6enk6ghad.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://git.dkforestseeaaq2dqz2uflmlsybvnq2irzn4ygyvu53oazyorednviid.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://it7otdanqu7ktntxzm427cba6i53w6wlanlh23v5i3siqmos47pzhvyd.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
-- http://gdatura24gtdy23lxd7ht3xzx6mi7mdlkabpvuefhrjn4t5jduviw5ad.onion/TODO_REPO_OWNER_USERNAME/TODO_REPO_NAME
+- https://github.com/milahu/benedikt-kaiser-der-hegemonie-entgegen-2026
+- https://codeberg.org/milahu/benedikt-kaiser-der-hegemonie-entgegen-2026
+- https://git.disroot.org/milahu/benedikt-kaiser-der-hegemonie-entgegen-2026
+- http://gg6zxtreajiijztyy5g6bt5o6l3qu32nrg7eulyemlhxwwl6enk6ghad.onion/milahu/benedikt-kaiser-der-hegemonie-entgegen-2026
+- http://git.dkforestseeaaq2dqz2uflmlsybvnq2irzn4ygyvu53oazyorednviid.onion/milahu/benedikt-kaiser-der-hegemonie-entgegen-2026
+- http://it7otdanqu7ktntxzm427cba6i53w6wlanlh23v5i3siqmos47pzhvyd.onion/milahu/benedikt-kaiser-der-hegemonie-entgegen-2026
+- http://gdatura24gtdy23lxd7ht3xzx6mi7mdlkabpvuefhrjn4t5jduviw5ad.onion/milahu/benedikt-kaiser-der-hegemonie-entgegen-2026
 
 <!-- </mirrors-list> -->
 

@@ -1,7 +1,7 @@
 # Book metadata. Uncomment the fields that apply.
-# title = ""
-# subtitle = ""
-# author = ""
+title = "Der Hegemonie entgegen"
+subtitle = "Gramsci, Metapolitik und Neue Rechte"
+author = "Benedikt Kaiser"
 # author = [
 #     { name = "Author 1", url = "https://a1.org/" },
 #     { name = "Author 2", url = "https://a2.org/" },
@@ -12,25 +12,45 @@
 # translator = ""
 # contributor = ""
 # subject = ""
-# publisher = { name = "", url = "" }
+publisher = "Jungeuropa Verlag"
 # publisher_url = ""
-# date = 2025
-# edition = 1
-# extent = "123 pages"
-# language = "en"
-# isbn = "" # Use a string to preserve leading zeroes.
+date = 2026
+edition = 2
+extent = "276 pages"
+language = "de"
+isbn = 9783948145408
 # asin = ""
 # doi = ""
 # goodreads = 0
-# store_url = ""
+store_url = "https://www.amazon.de/dp/3948145407"
 # cover_image = "075-level/001.tiff"
-# description = """
-# Book description.
-# """
+description = """
+»Die Neue Rechte hat Antonio Gramsci in den letzten Jahren besser verstanden als wir.«
+So brachte Ines Schwerdtner, Bundesvorsitzende der Linkspartei,
+einen Selbstanspruch jenes jungeuropäischen Aufbruches auf den Punkt,
+der über Affektpolitik, Populismus und bürgerliche Illusionen hinausweist.
+
+Für diesen Aufbruch steht auch Benedikt Kaiser.
+
+Kaiser erläutert die wichtigsten gramscianischen Begriffe –
+darunter »Hegemonie«, »Alltagsverstand«,
+»organischer Intellektueller« und »historischer Block« –
+anhand zeitgenössischer Beispiele,
+räumt mit verbreiteten Missverständnissen auf,
+und weist der Metapolitik ihren Platz vor und neben der Parteipolitik zu.
+
+Fast beiläufig werden im Verlauf der Analyse politische Dauerbrenner,
+wie die Fragen nach dem wahren Charakter der »Neuen Rechten«,
+dem Wert von Populismus gegenüber Elitentheorien,
+und dem Verhältnis zwischen Krise, Revolution und Evolution klargestellt.
+
+»Der Hegemonie entgegen« ist das Handbuch für alle Akteure in Real- und Metapolitik,
+die den nächsten Schritt gehen wollen, nein: müssen.
+"""
 
 # number of pages between front cover and back cover
 # NOTE this can be more than "extent" due to extra empty pages
-num_pages = 0
+num_pages = 276
 
 # Cover pages follow the content pages.
 front_cover_page = { expr = "{num_pages} + 1" }
@@ -52,17 +72,17 @@ color_pages = []
 
 
 # Physical dimensions before unbinding.
-page_width_mm = 0
-page_height_mm = 0
-pages_block_depth_mm = 0
+page_width_mm = 129
+page_height_mm = 205
+pages_block_depth_mm = 17.6
 
 # Override the default softcover allowances if needed.
-book_width_mm = { expr = "{page_width_mm} + 0.5" }
+book_width_mm = 132
 book_height_mm = { expr = "{page_height_mm}" }
-book_depth_mm = { expr = "{pages_block_depth_mm} + 0.6" }
+book_depth_mm = 19.6
 
 # Unbinding removes 5 mm by default. Override individual widths when measured.
-unbinded_page_width_mm = { expr = "{page_width_mm} - 5" }
+unbinded_page_width_mm = 126
 
 # crooked unbinding
 unbinded_page_width_front_top_mm = { expr = "{unbinded_page_width_mm} + 0" }
@@ -123,9 +143,18 @@ cover_scanner_calibration_file = "data/scanner-calibration/canon-canoscan-lide-1
 
 # Crop boxes use [left, top, right, bottom] and default to crop_size and crop_x.
 do_crop = false
+crop_size = [1580, 2480]
 # crop_size = [1580, 2480]
+crop_x = 168
 # crop_x = 168
+crop_odd_box = [
+    {expr = "{crop_x}"},
+    0,
+    1748,
+    2480,
+]
 # crop_odd_box = [168, 0, 1748, 2480]
+crop_even_box = [0, 0, 1580, 2480]
 # crop_even_box = [0, 0, 1580, 2480]
 
 
@@ -148,7 +177,7 @@ text_lowthresh = 0.3
 
 # contrast is already quite high, so we dont level images at all
 # images_lowthresh = 0.05
-images_lowthresh = 0
+images_lowthresh = 0.05
 
 
 
@@ -211,12 +240,15 @@ tessdata_cache_dir = "$HOME/.cache/tessdata_best"
 tessdata_base_url = "https://github.com/tesseract-ocr/tessdata_best/raw/main"
 
 # EPUB output settings.
+epub_image_format = "avif"
 # epub_image_format = "avif"
+epub_text_format = "html"
 # epub_text_format = "html"
 # epub_images_directory_path = "OEBPS/images"
 
-github_repo_owner = ""
-github_repo_name = ""
+github_repo_owner = "milahu"
+github_repo_name = "benedikt-kaiser-der-hegemonie-entgegen-2026"
+
 # URLs can reference other top-level config values by name.
 canonical_url_base = "https://{github_repo_owner}.github.io/{github_repo_name}/"
 git_repo_mirror_urls = [
@@ -248,6 +280,7 @@ app_name = "epub-fxl-scanner"
 # isbn = "12345"
 # goodreads = 12345
 # store_url = "https://www.amazon.com/dp/12345"
+scan_margin = 10
 
 [git_repo_onion_hosts]
 "righttoprivacy.onion" = "gg6zxtreajiijztyy5g6bt5o6l3qu32nrg7eulyemlhxwwl6enk6ghad.onion"
