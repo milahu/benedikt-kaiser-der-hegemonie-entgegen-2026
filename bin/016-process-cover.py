@@ -375,6 +375,8 @@ def main():
 
     try:
         config = load_config()
+        if config.num_pages == 0:
+            raise ValueError("config.num_pages is zero. hint: update config.toml")
         page_names = {"front": filename_of_page(config.front_cover_page, config),
                       "backspine": filename_of_page(config.back_cover_page, config)}
         if page_names["front"] == page_names["backspine"]:
