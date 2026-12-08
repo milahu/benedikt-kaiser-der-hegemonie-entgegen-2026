@@ -170,9 +170,8 @@ def main():
                     print(f"size: {out_size}  finishing")
             last_out_size = out_size
 
-    print(f"TODO manually rotate and crop {output_file}")
-    print("hint:")
-    print(f"  gimp {output_file}")
+    print(f"Saved {output_file}")
+    print("After scanning all covers, run bin/016-process-cover.py")
 
 
 if __name__ == "__main__":
