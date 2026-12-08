@@ -65,7 +65,7 @@ def main():
                     raise OSError(f"Could not write output image: {output}")
 
             staged_output.replace(output)
-        tqdm.write(f"Wrote {output}")
+        tqdm.write(f"done {output}")
         processed = True
 
     if not processed:
