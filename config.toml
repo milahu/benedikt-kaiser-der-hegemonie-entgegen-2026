@@ -28,28 +28,43 @@
 # Book description.
 # """
 
-# Cover pages follow the content pages. The spine shares the back cover page.
+# number of pages between front cover and back cover
+# NOTE this can be more than "extent" due to extra empty pages
 num_pages = 0
+
+# Cover pages follow the content pages.
 front_cover_page = { expr = "{num_pages} + 1" }
 back_cover_page = { expr = "{num_pages} + 2" }
+
+# The spine shares the back cover page.
 spine_cover_page = { expr = "{back_cover_page}" }
 spine_width_px = 0
+
 front_flap_page = 0
 back_flap_page = 0
+
 extra_cover_pages = []
+
 color_pages = []
+
 # image_pages defaults to color_pages, including the covers.
+
+
 
 # Physical dimensions before unbinding.
 page_width_mm = 0
 page_height_mm = 0
 pages_block_depth_mm = 0
+
 # Override the default softcover allowances if needed.
 book_width_mm = { expr = "{page_width_mm} + 0.5" }
 book_height_mm = { expr = "{page_height_mm}" }
 book_depth_mm = { expr = "{pages_block_depth_mm} + 0.6" }
+
 # Unbinding removes 5 mm by default. Override individual widths when measured.
 unbinded_page_width_mm = { expr = "{page_width_mm} - 5" }
+
+# crooked unbinding
 unbinded_page_width_front_top_mm = { expr = "{unbinded_page_width_mm} + 0" }
 unbinded_page_width_front_bottom_mm = { expr = "{unbinded_page_width_mm} + 0" }
 unbinded_page_width_back_top_mm = { expr = "{unbinded_page_width_mm} + 0" }
@@ -59,49 +74,138 @@ unbinded_page_width_back_bottom_mm = { expr = "{unbinded_page_width_mm} + 0" }
 text_block_width_mm = 0
 text_block_height_mm = 0
 
-# Scanner limits and the physical edge fed into the scanner first.
+
+
+# scanner limits
 max_scan_width_mm = 215.88
 max_scan_height_mm = 355.567
+
+
+
+# scan_top_edge: the physical edge fed into the scanner first
+# scan_top_edge: "inside" | "top" | "outside" | "bottom"
 scan_top_edge = "inside"
+
 outside_edge_detection_min_margin_mm = 2.0
+
 scan_margin_mm = 10
+
 scan_resolution = 600
+
 scan_format = "tiff"
+
+
+
+# these values depend on the scanner model
+# see also:
+# scanimage --help --device-name="your_device_name"
+
 scan_mode = "True Gray"
+# scan_mode = "24bit Color[Fast]"
+
 scan_source = "Automatic Document Feeder(left aligned,Duplex)"
+
+
 
 # OpenCV TIFF compression tag 259, Adobe Deflate value 8.
 cv2_imwrite_params = [259, 8]
 pil_image_save_kwargs = { format = "TIFF", compression = "tiff_adobe_deflate" }
+
+
+
+# compressed image format
+# for 062-compress.py
 compressed_image_format = "jpg"
+
+
 
 cover_scanner_calibration_file = "data/scanner-calibration/canon-canoscan-lide-100/sn-KDKD91310/012-fix-colors.calibration.json"
 
 # Crop boxes use [left, top, right, bottom] and default to crop_size and crop_x.
 do_crop = false
-crop_size = [1580, 2480]
-crop_x = 168
+# crop_size = [1580, 2480]
+# crop_x = 168
 # crop_odd_box = [168, 0, 1748, 2480]
 # crop_even_box = [0, 0, 1580, 2480]
 
+
+
+# Config for 015-level-cover.py
+
 cover_lowthresh = 0.2
 cover_highthresh = 0.9
+
+
+
+# Config for 075-level.py
+
+# TODO use different thresholds for text and images
+# a too low text_lowthresh produces too much noise in black areas
+# a too high images_lowthresh causes excessive tonal clipping
+# use the OCR result to separate text and image regions
+
 text_lowthresh = 0.3
-images_lowthresh = 0.05
+
+# contrast is already quite high, so we dont level images at all
+# images_lowthresh = 0.05
+images_lowthresh = 0
+
+
+
+# --- Level / brightness normalization ---
+# leveling is useful to remove noise
+# from black and white areas in text
+# but too much leveling causes too much loss in contrast
+# in darkgray and lightgray areas in grayscale graphics
+# lowthresh=0.3 is necessary to remove dither from black areas
+# lowthresh and highthresh should be symmetrical (lowthresh + highthresh == 1)
+# so contours are preserved
+# todo: use different leveling values for text and graphics
+# for graphics, we want lowthresh=0.05
+# to preserve darkgray and lightgray areas in grayscale graphics
+
 do_level = true
 lowthresh = 0.3
+
+# leveling is too destructive on images and colors
+# so we keep the darkgray text on lightgray background
+# do_level = false
+
+
+
+# https://github.com/derf/feh
 image_viewer = "feh"
+
+
+
+# config for 0685-fill-white-pages.py
 
 fill_white_pages_lightness_file = "0683-lightness.txt"
 fill_white_pages_white_lightness_threshold = { expr = "99.99 / 100" } # 99.99%
+
+
+
+# config for 070-deskew.py
+
 # deskew_lightness_file = "0683-lightness.txt"
 # deskew_white_lightness_threshold = 0.9995
 # deskew_black_lightness_threshold = 0.0005
 # deskew_dark_lightness_threshold = 0.25
 # deskew_ignore_pages = []
+
+
+
+# config for 072-deskew-fix-page-size.py
+
 # deskew_fix_page_size_keep_small_pages = false
 
-ocr_lang = "deu+eng"
+
+
+# config for 090-ocr.py
+
+ocr_lang = "deu+eng" # german + english
+
+# TODO? remove tessdata_dir in favor of tessdata_cache_dir
 tessdata_dir = "tessdata_best"
 tessdata_cache_dir = "$HOME/.cache/tessdata_best"
 tessdata_base_url = "https://github.com/tesseract-ocr/tessdata_best/raw/main"
