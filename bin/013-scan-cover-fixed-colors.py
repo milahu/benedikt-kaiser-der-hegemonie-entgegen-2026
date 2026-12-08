@@ -12,7 +12,11 @@ from tqdm import tqdm
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path.cwd() / "src"))
 
-from epub_fxl_scanner.shared import config_path, load_config
+from epub_fxl_scanner.shared import (
+    config_path,
+    load_config,
+    remove_done_files,
+)
 
 
 IMAGE_SUFFIXES = {".tif", ".tiff", ".jpg", ".jpeg", ".png", ".avif"}
@@ -24,6 +28,7 @@ def main():
     dst = Path(script.stem)
     scans = sorted(path for path in src.glob("*")
                    if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+    scans = remove_done_files(scans, dst)
     if not scans:
         print("nothing to do")
         return
