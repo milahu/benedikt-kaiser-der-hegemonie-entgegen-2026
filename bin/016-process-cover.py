@@ -381,6 +381,14 @@ def main():
                       "backspine": filename_of_page(config.back_cover_page, config)}
         if page_names["front"] == page_names["backspine"]:
             raise ValueError("front and back cover page numbers must differ")
+
+        outputs = [args.dst / f"{name}.tiff" for name in (*COVER_NAMES, "backspine")]
+        outputs.extend(args.merge_dst / filename for filename in page_names.values())
+        newest_scan = max(path.stat().st_mtime_ns for path in paths)
+        if all(path.is_file() and path.stat().st_mtime_ns >= newest_scan for path in outputs):
+            print("nothing to do")
+            return
+
         scans = []
         for path in paths:
             try:
