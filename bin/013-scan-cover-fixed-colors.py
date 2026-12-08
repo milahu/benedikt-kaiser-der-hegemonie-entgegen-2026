@@ -1,82 +1,74 @@
 #!/usr/bin/env python3
+"""Apply scanner calibration and color leveling to cover scans."""
 
-import os
 from pathlib import Path
 import subprocess
 import sys
-import shlex
+from tempfile import TemporaryDirectory
 
-# also import files from parent dir
-sys.path.insert(0, f"{os.path.dirname(os.path.dirname(__file__))}/src")
+import cv2
 
-# prefer to import files from workdir
-sys.path.insert(0, f"{os.getcwd()}/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path.cwd() / "src"))
 
-from epub_fxl_scanner.shared import (
-    load_config,
-    get_page_num,
-    latest_dst_exists,
-    remove_done_files,
-)
+from epub_fxl_scanner.shared import config_path, load_config
 
 
-config = load_config()
-
-
-src = Path("010-scan-cover")
-
-fix_colors_py = Path("bin/012-fix-colors.py")
-
-# calibration_json = Path("012-fix-colors.calibration.json")
-calibration_json = config.cover_scanner_calibration_file
-
-
-image_suffixes = (
-    ".jpg",
-    ".jpeg",
-    ".tiff",
-    ".png",
-    ".avif",
-)
+IMAGE_SUFFIXES = {".tif", ".tiff", ".jpg", ".jpeg", ".png", ".avif"}
 
 
 def main():
-    # Change to the directory containing this script
-    script_path = Path(__file__).resolve()
-    script_dir = script_path.parent
-    dst = Path(script_path.stem)
-
-    # os.chdir(script_dir)
-
-    src_files = sorted(src.glob("*"))
-
-    def filter_src_file(src_file):
-        return src_file.suffix in image_suffixes
-
-    src_files = list(filter(filter_src_file, src_files))
-
-    src_files = remove_done_files(src_files, dst)
-
-    if not src_files:
+    script = Path(__file__)
+    src = Path("010-scan-cover")
+    dst = Path(script.stem)
+    scans = sorted(path for path in src.glob("*")
+                   if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+    if not scans:
         print("nothing to do")
         return
 
+    config = load_config()
+    calibration_script = script.resolve().with_name("012-fix-colors.py")
+    calibration_profile = Path(config.cover_scanner_calibration_file)
+    # Refresh calibration-only outputs from the old version of this step.
+    dependencies = [script, calibration_script, calibration_profile]
+    if config_path.is_file():
+        dependencies.append(config_path)
+    processing_mtime = max(path.stat().st_mtime_ns for path in dependencies)
+
     dst.mkdir(exist_ok=True)
+    processed = False
+    for scan in scans:
+        output = dst / scan.name
+        input_mtime = max(scan.stat().st_mtime_ns, processing_mtime)
+        if output.is_file() and output.stat().st_mtime_ns >= input_mtime:
+            continue
 
-    for src_file in src_files:
+        with TemporaryDirectory(dir=dst, prefix=".cover-") as work:
+            staged_output = Path(work) / scan.name
+            corrected = Path(work) / "calibrated" / "scan.tiff" if config.do_level else staged_output
+            corrected.parent.mkdir(exist_ok=True)
+            subprocess.run([
+                sys.executable, str(calibration_script),
+                "--apply-calibration", str(calibration_profile), str(scan), str(corrected),
+            ], check=True, stdout=subprocess.DEVNULL)
 
-        dst_file = dst / src_file.name
+            if config.do_level:
+                from epub_fxl_scanner.level_colors import apply_level
 
-        cmd = [
-            sys.executable,
-            str(fix_colors_py),
-            "--apply-calibration",
-            str(calibration_json),
-            str(src_file),
-            str(dst_file),
-        ]
+                image = cv2.imread(str(corrected), cv2.IMREAD_UNCHANGED)
+                if image is None:
+                    raise OSError(f"Could not read calibrated image: {corrected}")
+                image = apply_level(image, config.cover_lowthresh, config.cover_highthresh)
+                if not cv2.imwrite(str(staged_output), image):
+                    raise OSError(f"Could not write output image: {output}")
 
-        subprocess.run(cmd, check=True)
+            staged_output.replace(output)
+        print(f"Wrote {output}")
+        processed = True
+
+    if not processed:
+        print("nothing to do")
 
 
 if __name__ == "__main__":

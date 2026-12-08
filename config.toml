@@ -130,7 +130,7 @@ do_crop = false
 
 
 
-# Config for 015-level-cover.py
+# Cover leveling thresholds for 013-scan-cover-fixed-colors.py and 016-process-cover.py
 
 cover_lowthresh = 0.2
 cover_highthresh = 0.9
