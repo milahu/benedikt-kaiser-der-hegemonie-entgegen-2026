@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply scanner calibration and color leveling to cover scans."""
 
+import argparse
 from pathlib import Path
 import subprocess
 import sys
@@ -24,8 +25,16 @@ IMAGE_SUFFIXES = {".tif", ".tiff", ".jpg", ".jpeg", ".png", ".avif"}
 
 def main():
     script = Path(__file__)
-    src = Path("010-scan-cover")
-    dst = Path(script.stem)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument("--src", type=Path, default=Path("010-scan-cover"),
+                        metavar="DIR", help="Input directory for cover scans")
+    parser.add_argument("--dst", type=Path, default=Path(script.stem),
+                        metavar="DIR", help="Output directory for processed covers")
+    args = parser.parse_args()
+    src = args.src
+    dst = args.dst
     scans = sorted(path for path in src.glob("*")
                    if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
     scans = remove_done_files(scans, dst)
