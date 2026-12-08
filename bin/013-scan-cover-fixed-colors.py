@@ -7,6 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import cv2
+from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path.cwd() / "src"))
@@ -38,7 +39,7 @@ def main():
 
     dst.mkdir(exist_ok=True)
     processed = False
-    for scan in scans:
+    for scan in tqdm(scans, ncols=80, unit="scan"):
         output = dst / scan.name
         input_mtime = max(scan.stat().st_mtime_ns, processing_mtime)
         if output.is_file() and output.stat().st_mtime_ns >= input_mtime:
@@ -64,7 +65,7 @@ def main():
                     raise OSError(f"Could not write output image: {output}")
 
             staged_output.replace(output)
-        print(f"Wrote {output}")
+        tqdm.write(f"Wrote {output}")
         processed = True
 
     if not processed:
