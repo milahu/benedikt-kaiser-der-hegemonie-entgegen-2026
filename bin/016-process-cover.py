@@ -249,7 +249,7 @@ def group_scans(scans):
 
 def select_covers(groups, explicit):
     for group in groups:
-        print("Similar scans:", ", ".join(str(scan.path) for scan in group), flush=True)
+        print("Similar scans:", " ".join(str(scan.path) for scan in group), flush=True)
 
     # All three explicit selections also resolve ambiguous similarity groups.
     if len(explicit) == 3:
